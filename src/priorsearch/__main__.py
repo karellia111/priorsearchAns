@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from importlib import resources
@@ -136,7 +137,12 @@ def cmd_claims(args, s: settings_mod.Settings) -> int:
 
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(prog="priorsearch", description=__doc__)
-    cli.add_argument("--root", type=Path, default=Path.cwd(), help="repository to search (default: cwd)")
+    cli.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="repository to search (default: cwd; for serve, $CLAUDE_PROJECT_DIR when Claude Code sets it)",
+    )
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="write a starter priorsearch.toml").set_defaults(func=cmd_init)
     sub.add_parser("index", help="index changed files (first run downloads the model)").set_defaults(func=cmd_index)
@@ -180,13 +186,21 @@ def parser() -> argparse.ArgumentParser:
     return cli
 
 
+def default_root(command: str) -> Path:
+    """Claude Code may start a plugin's server in the plugin folder, and passes the project in CLAUDE_PROJECT_DIR."""
+    project = os.environ.get("CLAUDE_PROJECT_DIR")
+    if command == "serve" and project:
+        return Path(project)
+    return Path.cwd()
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     args = parser().parse_args(argv)
     try:
-        return args.func(args, settings_mod.load(args.root))
+        return args.func(args, settings_mod.load(args.root or default_root(args.command)))
     except (ValueError, OSError, RuntimeError, KeyError, sqlite3.Error) as error:
         print(f"priorsearch: {error}", file=sys.stderr)
         return 1

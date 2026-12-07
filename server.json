@@ -7,18 +7,18 @@
     "url": "https://github.com/karellia111/priorsearchAns",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "priorsearch",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {
           "type": "named",
           "name": "--with",
-          "value": "priorsearch[model]==0.1.0",
+          "value": "priorsearch[model]==0.1.1",
           "description": "Installs the embedding model dependencies (PyTorch, sentence-transformers)"
         }
       ],

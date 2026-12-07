@@ -67,6 +67,8 @@ describes the problem.
   `GET /search?q=...`, which returns the same JSON as the tool, and `GET /health`, which reports the
   indexed root, chunk and topic counts, and the last sync.
 - **stdio**: `priorsearch --root /path/to/repo serve --stdio`, started by the client. Logs go to stderr.
+  Without `--root`, `serve` searches `$CLAUDE_PROJECT_DIR` when Claude Code sets it, and the current
+  folder otherwise.
 
 In both modes the server re-indexes changed files in the background every 15 minutes
 (`[service] reindex_seconds`).
@@ -101,6 +103,15 @@ is slower without a GPU; searches remain fast once the model is loaded.
 ## Configuration
 
 ### Claude Code
+
+As a plugin, which starts the server over stdio for the current project (see
+[plugin/README.md](https://github.com/karellia111/priorsearchAns/blob/main/plugin/README.md) for first-run setup):
+
+```
+/plugin install priorsearch --marketplace karellia111/priorsearchAns
+```
+
+Or add the server yourself:
 
 ```bash
 # HTTP service

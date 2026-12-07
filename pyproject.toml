@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "priorsearch"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local search over your research records: check whether an idea was already tried before running it again. MCP server for coding agents."
 readme = "README.md"
 license = "MIT"

@@ -1,0 +1,15 @@
+{
+  "name": "priorsearch",
+  "description": "priorsearch: check whether a research idea was already tried",
+  "owner": {
+    "name": "karellia111",
+    "url": "https://github.com/karellia111"
+  },
+  "plugins": [
+    {
+      "name": "priorsearch",
+      "source": "./plugin",
+      "description": "Searches your research notes, experiment logs and code for earlier work that overlaps a new idea."
+    }
+  ]
+}

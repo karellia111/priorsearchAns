@@ -1,0 +1,25 @@
+{
+  "name": "priorsearch",
+  "displayName": "priorsearch",
+  "version": "0.1.1",
+  "description": "Searches your research notes, experiment logs and code for earlier work that overlaps a new idea, so you can check whether it was already tried.",
+  "author": {
+    "name": "karellia111",
+    "url": "https://github.com/karellia111"
+  },
+  "homepage": "https://github.com/karellia111/priorsearchAns",
+  "repository": "https://github.com/karellia111/priorsearchAns",
+  "license": "MIT",
+  "keywords": ["research", "semantic-search", "experiments", "duplicate-detection", "mcp"],
+  "documentationUrl": "https://github.com/karellia111/priorsearchAns#readme",
+  "supportUrl": "https://github.com/karellia111/priorsearchAns/issues",
+  "network": {
+    "hosts": ["pypi.org", "files.pythonhosted.org", "huggingface.co", "*.hf.co"]
+  },
+  "mcpServers": {
+    "priorsearch": {
+      "command": "uvx",
+      "args": ["--with", "priorsearch[model]==0.1.1", "priorsearch==0.1.1", "serve", "--stdio"]
+    }
+  }
+}
