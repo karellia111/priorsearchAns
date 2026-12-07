@@ -1,5 +1,7 @@
 # priorsearch
 
+<!-- mcp-name: io.github.karellia111/priorsearch -->
+
 A Model Context Protocol server and command-line tool that searches a repository's research records
 (notes, experiment logs, result write-ups and code) for earlier work that overlaps a new idea. Use it
 before starting an experiment to check whether the same thing was already tried.
@@ -153,7 +155,7 @@ The OpenCode configuration follows the OpenCode documentation and has not been t
 
 ### priorsearch.toml
 
-Every key is optional. See [`src/priorsearch/example.toml`](src/priorsearch/example.toml) for the
+Every key is optional. See [`src/priorsearch/example.toml`](https://github.com/karellia111/priorsearchAns/blob/main/src/priorsearch/example.toml) for the
 full file with comments.
 
 | Section | Key | Default | Description |
@@ -236,5 +238,5 @@ ruff check src
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The default model, BAAI/bge-m3, is MIT-licensed. It is downloaded from
+MIT. See [LICENSE](https://github.com/karellia111/priorsearchAns/blob/main/LICENSE). The default model, BAAI/bge-m3, is MIT-licensed. It is downloaded from
 Hugging Face and is not included in this repository.

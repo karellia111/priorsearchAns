@@ -10,9 +10,15 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [{ name = "karellia111" }]
 keywords = ["mcp", "semantic-search", "research", "duplicate-detection", "embeddings", "claude-code"]
 classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "Operating System :: OS Independent",
   "Topic :: Scientific/Engineering",
 ]
@@ -32,11 +38,18 @@ dev = [
   "ruff>=0.9",
 ]
 
+[project.urls]
+Repository = "https://github.com/karellia111/priorsearchAns"
+Issues = "https://github.com/karellia111/priorsearchAns/issues"
+
 [project.scripts]
 priorsearch = "priorsearch.__main__:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/priorsearch"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/priorsearch", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 120
