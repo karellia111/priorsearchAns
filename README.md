@@ -77,7 +77,7 @@ instead of loading the model. A service that reports a different repository root
 ## Installation
 
 ```bash
-pip install "priorsearch[model] @ git+https://github.com/karellia111/priorsearchAns"
+pip install "priorsearch[model]"
 ```
 
 From a clone, use `pip install -e ".[model]"`.
