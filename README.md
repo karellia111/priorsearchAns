@@ -28,7 +28,7 @@ $ priorsearch search "비 온 뒤 토양 수분 센서 보정"
 ```
 
 The query is Korean ("soil moisture sensor calibration after rain"). The matches are an English note
-and a JSONL log line. Output is from the test fixture repository with the default model.
+and a JSONL log line. Output is from a small sample repository with the default model.
 
 ## How results are ranked
 
@@ -231,8 +231,7 @@ npx @modelcontextprotocol/inspector priorsearch --root /path/to/repo serve --std
 
 ```bash
 pip install -e ".[dev]"
-pytest                  # uses the "hash" encoder; no model download
-ruff check src tests
+ruff check src
 ```
 
 ## License

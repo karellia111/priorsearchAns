@@ -29,7 +29,6 @@ model = [
   "torch>=2.15",
 ]
 dev = [
-  "pytest>=8",
   "ruff>=0.9",
 ]
 
@@ -39,14 +38,10 @@ priorsearch = "priorsearch.__main__:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/priorsearch"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "C90"]
