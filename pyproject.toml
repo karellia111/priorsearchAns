@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "priorsearch"
+version = "0.1.0"
+description = "Local search over your research records: check whether an idea was already tried before running it again. MCP server for coding agents."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["mcp", "semantic-search", "research", "duplicate-detection", "embeddings", "claude-code"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=2.0",
+  "mcp>=2.3,<3",
+  "pydantic>=2",
+  "typing-extensions>=4.12",
+]
+
+[project.optional-dependencies]
+model = [
+  "sentence-transformers>=6.3",
+  "torch>=2.15",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+priorsearch = "priorsearch.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/priorsearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12

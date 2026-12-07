@@ -1,0 +1,43 @@
+# priorsearch.toml — put this at the root of the repository you want to search.
+# Every key is optional; the values below are the defaults unless marked "example".
+
+[index]
+# Files to index. The first matching rule names the file's kind (shown in results).
+include = [
+  { glob = "**/*.md", kind = "doc" },
+  { glob = "**/*.py", kind = "code" },
+  # { glob = "experiments/**/*.json", kind = "registry" },   # example
+]
+# Logs where one line is one record (JSONL experiment logs, attempt ledgers).
+lines = [
+  # { glob = "logs/attempts.jsonl", kind = "attempt" },       # example
+]
+# Never indexed. Dot paths (.git, .env, .venv), symlinks and files over max_file_bytes are
+# always skipped. The holdout rule keeps sealed test data out of every search.
+exclude = ["**/*holdout*", "**/*holdout*/**"]
+prune_dirs = ["node_modules", "__pycache__", "site-packages", "venv", "dist", "build"]
+max_file_bytes = 2000000
+
+[topics]
+# Each folder matching a root pattern becomes one "topic" ranked as a whole.
+# Folders with the same name under different roots merge into one topic.
+roots = ["*"]
+# roots = ["research/*", "projects/*"]                          # example
+notes = ["README.md", "NOTES.md", "FINDINGS.md", "RESULT.md", "PLAN.md", "CLAUDE.md"]
+# Spec documents appended to a topic; {name} is the folder name. Empty = off.
+spec_glob = ""
+# spec_glob = "docs/{name}_*.md"                                # example
+
+[registry]
+# Where `priorsearch finish` and `record` write the append-only experiment registry (commit it).
+dir = "experiments"
+
+[model]
+name = "BAAI/bge-m3"   # multilingual; "hash" = tiny word-hash encoder for tests (not semantic)
+cache = ""             # model cache folder relative to the repo; empty = Hugging Face default
+device = "auto"        # auto | cuda | mps | cpu
+
+[service]
+host = "127.0.0.1"
+port = 8790
+reindex_seconds = 900
