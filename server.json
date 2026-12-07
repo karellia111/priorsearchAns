@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.karellia111/priorsearch",
+  "title": "priorsearch",
+  "description": "Searches research notes, experiment logs and code for earlier work that overlaps a new idea",
+  "repository": {
+    "url": "https://github.com/karellia111/priorsearchAns",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "priorsearch",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "priorsearch[model]==0.1.0",
+          "description": "Installs the embedding model dependencies (PyTorch, sentence-transformers)"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--root",
+          "description": "Repository to search",
+          "format": "filepath",
+          "isRequired": true
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
